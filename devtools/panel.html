@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>JSRecon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- Toolbar -->
+    <div id="toolbar">
+      <div class="toolbar-left">
+        <span class="brand">⬡ JSRecon</span>
+        <div id="tab-bar">
+          <button class="tab-btn active" data-tab="frameworks">Frameworks</button>
+          <button class="tab-btn" data-tab="scripts">Scripts</button>
+          <button class="tab-btn" data-tab="headers">Headers</button>
+          <button class="tab-btn" data-tab="raw">Raw JSON</button>
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <span id="page-host" class="host-label"></span>
+        <button id="rescan-btn" class="toolbar-btn">↻ Rescan</button>
+        <button id="export-btn" class="toolbar-btn">⬇ Export</button>
+      </div>
+    </div>
+
+    <!-- Status bar -->
+    <div id="statusbar">
+      <span id="status-fw">—</span>
+      <span class="sep">·</span>
+      <span id="status-scripts">—</span>
+      <span class="sep">·</span>
+      <span id="status-headers">—</span>
+      <span class="sep">·</span>
+      <span id="status-time" class="muted"></span>
+    </div>
+
+    <!-- Loading -->
+    <div id="state-loading" class="fullstate">
+      <div class="big-spinner"></div>
+      <p>Scanning page…</p>
+    </div>
+
+    <!-- Error -->
+    <div id="state-error" class="fullstate hidden">
+      <p class="big-icon">!</p>
+      <p id="error-msg">Detection failed</p>
+    </div>
+
+    <!-- Tab panels -->
+    <div id="panels" class="hidden">
+
+      <!-- ── Frameworks Tab ── -->
+      <div id="tab-frameworks" class="tab-panel active">
+        <div id="fw-empty" class="panel-empty hidden">
+          <span class="empty-glyph">∅</span>
+          <p>No frameworks detected on this page</p>
+        </div>
+        <div id="fw-grid"></div>
+      </div>
+
+      <!-- ── Scripts Tab ── -->
+      <div id="tab-scripts" class="tab-panel hidden">
+        <div class="scripts-toolbar">
+          <input id="script-filter" type="text" placeholder="Filter scripts…" />
+          <label class="toggle-label">
+            <input type="checkbox" id="toggle-untagged" checked /> Show untagged
+          </label>
+        </div>
+        <table id="scripts-table">
+          <thead>
+            <tr>
+              <th>Framework</th>
+              <th>Path</th>
+              <th>Full URL</th>
+            </tr>
+          </thead>
+          <tbody id="scripts-tbody"></tbody>
+        </table>
+        <div id="scripts-empty" class="panel-empty hidden">
+          <span class="empty-glyph">∅</span>
+          <p>No script files found</p>
+        </div>
+      </div>
+
+      <!-- ── Headers Tab ── -->
+      <div id="tab-headers" class="tab-panel hidden">
+        <div id="header-hint-bar" class="hidden"></div>
+        <table id="headers-table">
+          <thead>
+            <tr>
+              <th>Header</th>
+              <th>Value</th>
+              <th>Hint</th>
+            </tr>
+          </thead>
+          <tbody id="headers-tbody"></tbody>
+        </table>
+        <div id="headers-empty" class="panel-empty hidden">
+          <span class="empty-glyph">∅</span>
+          <p>No headers captured — navigate to the page with DevTools open</p>
+        </div>
+      </div>
+
+      <!-- ── Raw JSON Tab ── -->
+      <div id="tab-raw" class="tab-panel hidden">
+        <div class="raw-toolbar">
+          <button id="copy-json-btn" class="toolbar-btn">Copy JSON</button>
+          <span id="copy-confirm" class="copy-confirm hidden">✓ Copied</span>
+        </div>
+        <pre id="raw-output"></pre>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="panel.js"></script>
+</body>
+</html>

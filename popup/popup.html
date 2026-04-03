@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSRecon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">JSRecon</span>
+      </div>
+      <button id="refresh-btn" title="Re-scan page">↻</button>
+    </header>
+
+    <div id="page-info">
+      <span id="page-host" class="mono truncate"></span>
+    </div>
+
+    <div id="state-loading" class="state">
+      <div class="spinner"></div>
+      <p>Scanning page…</p>
+    </div>
+
+    <div id="state-empty" class="state hidden">
+      <p class="empty-icon">∅</p>
+      <p>No frameworks detected</p>
+    </div>
+
+    <div id="state-error" class="state hidden">
+      <p class="empty-icon">!</p>
+      <p id="error-msg">Detection failed</p>
+    </div>
+
+    <div id="state-results" class="hidden">
+
+      <!-- Detected Frameworks -->
+      <section class="section" id="frameworks-section">
+        <div class="section-header">
+          <span>Frameworks</span>
+          <span id="fw-count" class="badge">0</span>
+        </div>
+        <div id="frameworks-list"></div>
+      </section>
+
+      <!-- Response Headers -->
+      <section class="section" id="headers-section">
+        <div class="section-header collapsible" data-target="headers-body">
+          <span>Server Headers</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div id="headers-body" class="collapsible-body">
+          <div id="headers-list" class="mono-list"></div>
+        </div>
+      </section>
+
+      <!-- All Scripts -->
+      <section class="section" id="scripts-section">
+        <div class="section-header collapsible" data-target="scripts-body">
+          <span>Script Files</span>
+          <span id="script-count" class="badge">0</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div id="scripts-body" class="collapsible-body">
+          <div id="scripts-list" class="mono-list"></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
